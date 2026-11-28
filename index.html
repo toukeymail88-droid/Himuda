@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rumah Tahfizh Online - Program Menghafal Al-Qur'an Bersama Guru Bersanad</title>
-  <meta name="description" content="Program tahfizh online untuk anak, remaja, dan dewasa. Kelas kecil, ustadz/ustadzah bersanad, jadwal fleksibel, laporan kehadiran dan setoran.">
+  <title>Rumah Tahfizh Online - Program Menghafal Al-Qur'an Bersama Guru Berkompeten</title>
+  <meta name="description" content="Program tahfizh online untuk anak, remaja, dan dewasa. Kelas kecil, ustadz/ustadzah berkompeten, jadwal fleksibel, laporan kehadiran dan setoran.">
   <meta name="theme-color" content="#170C79">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,20 +18,40 @@
     <section class="hero" style="padding:0">
       <div class="container hero-inner">
         <div>
-          <span class="badge">Pendaftaran santri baru dibuka</span>
+          <span class="badge">Pendaftaran peserta baru dibuka</span>
           <h1>Hafal Al-Qur'an dengan <span>tenang</span>, kapan saja dan di mana saja</h1>
-          <p class="lead">Kelas tahfizh online bersama ustadz &amp; ustadzah bersanad. Kelas kecil, setoran terpantau, dan jadwal yang menyesuaikan kesibukan Anda.</p>
+          <p class="lead">Kelas tahfizh online bersama ustadz &amp; ustadzah berkompeten. Kelas kecil, setoran terpantau, dan jadwal yang menyesuaikan kesibukan Anda.</p>
           <div class="hero-cta">
             <a class="btn btn-gold" href="daftar.html">Daftar Sekarang</a>
             <a class="btn btn-light" href="program.html">Lihat Program</a>
           </div>
         </div>
-        <div class="hero-card" aria-hidden="true">
-          <p class="arab" lang="ar">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</p>
-          <small>Al-Muzzammil: 4</small>
-        </div>
-      </div>
-    </section>
+.hero-text {
+  text-align: center;
+  animation: gerak-tulisan 4s ease-in-out infinite;
+}
+
+.hero-text .arab {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 0 6px 0;
+  color: #1e293b;
+}
+
+.hero-text small {
+  display: block;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+@keyframes gerak-tulisan {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
 
     <div class="container">
       <div class="stats">
