@@ -13,7 +13,7 @@ window.TAHFIZH = {
     /* URL Web App Google Apps Script (lihat README > "Backend Google Drive").
        Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
        Selama kosong, halaman Kehadiran terkunci dan pendaftaran hanya dikirim via WhatsApp. */
-    api: "",
+    api: "https://script.google.com/macros/s/AKfycbxdeyciphpuV-Lr0ELFsM4KIB7zD18VoYK5IJHQLk9sBAVMBf5JgwBeehqj6tKlAAPD/exec",
     /* Media sosial: hapus baris yang tidak dipakai, atau kosongkan url ("") agar tombolnya tidak tampil.
        key yang tersedia: instagram, youtube, tiktok, facebook, telegram, whatsapp */
     sosial: [
