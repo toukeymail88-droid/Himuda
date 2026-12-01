@@ -1,14 +1,14 @@
-# Rumah Tahfizh Online
+# HIMUDA - Hikmah Ilmu dan Dakwah
 
 Website statis (HTML, CSS, JavaScript murni) untuk program tahfizh online. Tanpa build step dan tanpa dependensi, jadi bisa langsung di-host di **GitHub Pages**.
 
 ## Fitur
 
-- **Beranda**: hero, statistik, program unggulan, cara bergabung, pengajar, jadwal hari ini, FAQ
-- **Program**: 7 program dengan filter level
-- **Ustadz**: daftar pengajar dengan pencarian dan filter program
+- **Beranda**: hero, statistik, 4 bidang belajar, cara bergabung, pengajar, jadwal hari ini, FAQ, media sosial
+- **Program**: 12 program dalam 4 bidang (Al-Qur'an, Hadits, Bahasa Arab, Mutun Ilmiyyah) dengan filter bidang
+- **Ustadz**: daftar pengajar; spesialisasi, sanad, dan pengalaman dapat disembunyikan/ditampilkan lewat saklar
 - **Jadwal**: jadwal mingguan, filter hari/program, penanda hari ini, tombol masuk kelas
-- **Pendaftaran**: formulir tervalidasi, nomor pendaftaran, tersimpan ke Google Sheet admin, lanjut ke WhatsApp admin
+- **Pendaftaran**: formulir tervalidasi, tersimpan ke Google Sheet admin, lanjut ke WhatsApp admin
 - **Kehadiran (login)**: input hadir/izin/sakit/alpa + setoran per kelas, rekap bulanan, kelola pendaftar & santri, ekspor CSV, ganti password
 
 ## Struktur
@@ -16,29 +16,54 @@ Website statis (HTML, CSS, JavaScript murni) untuk program tahfizh online. Tanpa
 ```
 index.html  program.html  ustadz.html  jadwal.html  daftar.html  kehadiran.html
 assets/
-  css/style.css
-  js/data.js        <- EDIT DI SINI untuk mengganti isi
+  css/style.css      <- tema warna (ubah di blok :root)
+  img/               <- logo HIMUDA (SVG & PNG), favicon
+  js/config.js       <- PENGATURAN: nama, kontak, link, URL backend, saklar detail pengajar
+  js/data.js         <- KONTEN: bidang, program, ustadz, jadwal, FAQ
   js/app.js
-  js/kehadiran.js   <- logika halaman kehadiran (login)
+  js/kehadiran.js    <- logika halaman kehadiran (login)
 apps-script/
-  Code.gs           <- backend; ditempel ke Google Sheet admin
+  Code.gs            <- backend; ditempel ke Google Sheet admin
   appsscript.json
 ```
 
 ## Cara mengubah isi
 
-Semua konten ada di `assets/js/data.js`:
+**`assets/js/config.js`** (isi sekali, jarang diubah):
 
 | Bagian | Isi |
 |---|---|
-| `site` | nama, nomor WhatsApp (`62812...`), email, link Zoom/Meet, `sosial` (tombol media sosial) |
-| `programs` | program, harga, fitur |
-| `ustadz` | pengajar, sanad, program yang diampu |
-| `jadwal` | jadwal mingguan (`ustadz` = id ustadz) |
-| `api` (di dalam `site`) | URL Web App Google Apps Script |
+| `nama`, `slogan`, `tagline` | identitas yang tampil di header, footer, dan judul |
+| `wa`, `email`, `alamat`, `zoom` | kontak dan link kelas (nomor WA: `62812...`) |
+| `api` | URL Web App Google Apps Script |
+| `sosial` | tombol media sosial (tampil bila `url` terisi) |
+| `pengajar` | saklar tampilan detail pengajar (lihat di bawah) |
+
+**`assets/js/data.js`** (konten yang sering diperbarui):
+
+| Bagian | Isi |
+|---|---|
+| `kategori` | bidang belajar (dipakai filter dan kartu di beranda) |
+| `programs` | program, harga (`harga: null` menampilkan "Hubungi admin"), fitur; `kategori` merujuk id bidang |
+| `ustadz` | pengajar, program yang diampu |
+| `jadwal` | jadwal mingguan (`ustadz` = id ustadz, `program` = id program; ustadz harus mengampu program tersebut) |
 | `faq` | pertanyaan umum |
 
 Semua nama, harga, nomor, dan link bawaan hanyalah **contoh**. Ganti sebelum dipublikasikan.
+
+### Menampilkan / menyembunyikan detail pengajar
+
+Spesialisasi, sanad, dan pengalaman setiap ustadz tetap tersimpan di `data.js`, tetapi **tidak ditampilkan**. Untuk menampilkannya, buka `config.js` lalu ubah:
+
+```js
+pengajar: { spesialis: true, sanad: true, pengalaman: true }
+```
+
+Setiap detail bisa dinyalakan sendiri-sendiri.
+
+### Mengganti warna
+
+Seluruh warna ada di blok `:root` di bagian atas `assets/css/style.css` (diambil dari gradien logo: `--navy`, `--blue`, `--sky`). Latar halaman memakai `--white`.
 
 ## Deploy ke GitHub Pages
 
@@ -77,7 +102,7 @@ Halaman **Kehadiran** dilindungi login. Data (pengguna, santri, kehadiran, penda
    - Execute as: **Me**
    - Who has access: **Anyone**
    - Klik **Deploy**, lalu salin **Web app URL** (berakhiran `/exec`).
-8. Tempel URL itu ke `assets/js/data.js` pada `site.api`, lalu commit dan push ke GitHub.
+8. Tempel URL itu ke `assets/js/config.js` pada `api`, lalu commit dan push ke GitHub.
 9. Buka `kehadiran.html` dan coba masuk.
 
 > Setiap kali Anda mengubah `Code.gs`, buat **New deployment / Manage deployments > Edit > New version** agar perubahan berlaku. URL tetap sama bila memakai Manage deployments.
@@ -104,12 +129,20 @@ Halaman **Kehadiran** dilindungi login. Data (pengguna, santri, kehadiran, penda
 ### Batasan yang perlu diketahui
 
 - **Jangan membagikan Google Sheet-nya.** Siapa pun yang punya akses edit ke Sheet dapat membaca/mengubah semua data (termasuk hash password). Simpan Sheet sebagai privat.
-- Data pendaftar/santri/kehadiran memuat data pribadi (anak-anak juga). Pertimbangkan kebijakan privasi dan jangan menaruh data sensitif di `data.js` (file ini publik di GitHub).
+- Data pendaftar/santri/kehadiran memuat data pribadi (anak-anak juga). Pertimbangkan kebijakan privasi dan jangan menaruh data sensitif di `config.js` atau `data.js` (file ini publik di GitHub).
 - Apps Script punya kuota harian dan kecepatan terbatas (login sekitar 1-3 detik). Cukup untuk lembaga kecil-menengah. Untuk ratusan santri aktif dengan banyak pengguna bersamaan, pertimbangkan Supabase/Firebase.
-- Tanpa `site.api`, halaman Kehadiran terkunci dan pendaftaran hanya dikirim via WhatsApp.
+- Tanpa `api` di `config.js`, halaman Kehadiran terkunci dan pendaftaran hanya dikirim via WhatsApp.
 - Daftar santri dan jadwal kelas di `data.js` kini hanya contoh. Santri sebenarnya dikelola di tab **Santri** / Sheet `Santri`, sedangkan jadwal tetap di `data.js`.
 - Pembayaran SPP belum tersedia (butuh payment gateway seperti Midtrans/Xendit).
 
 ## Lisensi
 
 Silakan dipakai dan dimodifikasi bebas untuk kebutuhan lembaga Anda.
+
+
+## Tarif, pengajar, dan jadwal (data.js)
+
+- `ustadz`: isi `program`, `bio`, `spesialis`, `sanad`, `pengalaman` kapan saja. Kolom kosong tidak ditampilkan.
+- `jadwal`: masih kosong. Contoh baris ada di komentar `data.js`.
+- `paket`: tarif asli dari Workbook (per pekan; 4 pekan = x4). Ubah angka di sini bila tarif berubah.
+- `ketentuan` dan `level`: bagian publik dari Manual Operasional. Manual lengkap dan Workbook jangan diunggah ke repo publik.
