@@ -7,12 +7,12 @@
 window.HIMUDA_CONFIG = {
   nama: "HIMUDA",
   slogan: "Hikmah Ilmu dan Dakwah",
-  tagline: "Belajar Al-Qur'an, hadits, dan bahasa Arab bersama para ustadz, dari mana saja.",
+  tagline: "Belajar Al-Qur'an, hadits, dan bahasa Arab lebih mudah, dari mana saja.",
 
-  wa: "6281234567890",              // format internasional, tanpa + dan tanpa 0 di depan
-  email: "info@contoh-himuda.id",
-  alamat: "Belajar 100% online via Zoom / Google Meet",
-  zoom: "https://zoom.us/j/0000000000",
+  wa: "6285275011821",              // format internasional, tanpa + dan tanpa 0 di depan
+  email: "info-himuda@gmail.com",
+  alamat: "Belajar 100% online Google Meet dan WhatsApp",
+  zoom: "https://wa.me/085275011821",
 
   /* URL Web App Google Apps Script (lihat README > "Backend Google Drive").
      Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
