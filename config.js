@@ -17,7 +17,7 @@ window.HIMUDA_CONFIG = {
   /* URL Web App Google Apps Script (lihat README > "Backend Google Drive").
      Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
      Selama kosong, halaman Kehadiran terkunci dan pendaftaran hanya dikirim via WhatsApp. */
-  api: "",
+  api: "https://script.google.com/macros/s/AKfycbwwGuOV68wBXeby1mZ0gQsgrvhKCq70hodiX67pmgwDf8RVqvRpbTqaZ7kzVhIm6Fwf/exec",
 
   /* Media sosial: tombol hanya tampil bila url terisi.
      key yang tersedia: instagram, youtube, tiktok, facebook, telegram, whatsapp
