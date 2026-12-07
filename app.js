@@ -76,7 +76,7 @@
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[s.key]}</svg>${withLabel ? `<span>${esc(s.label)}</span>` : ""}</a></li>`).join("")}</ul>`;
   }
 
-  const NAV = [["index.html", "Beranda", "beranda"], ["program.html", "Program", "program"], ["tarif.html", "Tarif", "tarif"], ["ustadz.html", "Ustadz", "ustadz"], ["jadwal.html", "Jadwal", "jadwal"], ["kehadiran.html", "Kehadiran", "kehadiran"]];
+  const NAV = [["index.html", "Beranda", "beranda"], ["program.html", "Program", "program"], ["tarif.html", "Investasi", "Investasi"], ["ustadz.html", "Pembimbing", "Pembimbing"], ["jadwal.html", "Jadwal", "jadwal"], ["kehadiran.html", "Kehadiran", "kehadiran"]];
   function renderChrome() {
     const page = document.body.dataset.page;
     const h = $("#site-header");
