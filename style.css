@@ -89,8 +89,8 @@ h1,h2,h3,h4{color:var(--navy);text-wrap:balance}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Ayat di hero: tanpa kotak, tulisan putih, muncul perlahan */
-.hero-card{position:relative;color:#fff;text-align:center;padding:32px 0;animation:ayat-muncul 4s cubic-bezier(.22,.61,.36,1) .4s both}
-.hero-card .arab{font-size:3rem;line-height:2;color:#fff;text-shadow:0 2px 32px rgba(0,0,0,.25)}
+.hero-card{position:relative;color:#fff;text-align:center;padding:24px 0;animation:ayat-muncul 3s cubic-bezier(.22,.61,.36,1) .4s both}
+.hero-card .arab{font-size:3rem;line-height:2;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .hero-card small{display:block;color:rgba(255,255,255,.8);font-weight:600;margin-top:6px}
 @keyframes ayat-muncul{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
@@ -277,3 +277,30 @@ code{background:var(--sky-pale);padding:1px 6px;border-radius:6px;font-size:.88e
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hero-card{animation:none}}
 @media print{.site-header,.site-footer,.wa-float,.toolbar,.tabs,.btn{display:none!important}}
+
+/* ===== Sentuhan air: kartu timbul ringan + riak saat kursor menyentuh ===== */
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+.card,.tile,.step,.stat{position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,border-color .2s}
+.card:hover,.tile:hover,.step:hover,.stat:hover{transform:translateY(-7px) scale(1.018);box-shadow:0 22px 40px -20px rgba(11,42,74,.45),0 0 0 1px rgba(59,143,202,.35);border-color:var(--sky)}
+details{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+details:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(11,42,74,.4)}
+.card>*,.tile>*,.step>*,.stat>*{position:relative;z-index:1}
+.riak{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;pointer-events:none;z-index:0}
+.riak::before,.riak::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(59,143,202,.55);background:radial-gradient(circle,rgba(156,201,234,.28),rgba(156,201,234,0) 70%);transform:scale(.2);opacity:0;animation:riak 1.5s cubic-bezier(.2,.6,.3,1) forwards}
+.riak::after{animation-delay:.22s;border-width:1.5px;border-color:rgba(31,91,135,.35)}
+@keyframes riak{0%{transform:scale(.2);opacity:.95}100%{transform:scale(34);opacity:0}}
+tbody tr{transition:background-color .25s}
+tbody tr:hover td{background-color:rgba(227,239,248,.35)}
+tbody tr.today:hover td{background-color:var(--sky-soft)}
+tbody tr.riak-baris{animation:riak-baris 1.1s ease-out}
+tbody tr.riak-baris{background-image:radial-gradient(ellipse at var(--x,50%) var(--y,50%),transparent calc(var(--r) - 40px),rgba(59,143,202,.2) calc(var(--r) - 18px),transparent var(--r))}
+@keyframes riak-baris{from{--r:0px}to{--r:640px}}
+/* Judul ikut mengapung pelan seperti terkena air */
+.section-head h2,.page-hero h1,.card h3,.step h3,.table-wrap+h2,main h2{transition:text-shadow .4s}
+.section-head h2{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+.page-hero h1{width:fit-content;max-width:100%}
+.section-head h2:hover,.page-hero h1:hover,.card h3:hover,.step h3:hover{animation:mengapung 1.2s ease-in-out;text-shadow:0 8px 22px rgba(59,143,202,.35)}
+.page-hero h1:hover{text-shadow:0 8px 26px rgba(156,201,234,.55)}
+@keyframes mengapung{0%{transform:translateY(0)}30%{transform:translateY(-6px)}55%{transform:translateY(1px)}78%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+@media (hover:none){.riak{display:none}.card:hover,.tile:hover,.step:hover,.stat:hover,details:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.riak{display:none}.card:hover,.tile:hover,.step:hover,.stat:hover,details:hover{transform:none}tbody tr.riak-baris{animation:none}.section-head h2:hover,.page-hero h1:hover,.card h3:hover,.step h3:hover{animation:none}}

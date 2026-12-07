@@ -270,6 +270,32 @@
     },
   };
 
+  /* ---- Sentuhan air: riak muncul di titik kursor masuk ---- */
+  (function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const KOTAK = ".card, .tile, .step, .stat, details";
+    document.addEventListener("pointerover", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const baris = e.target.closest && e.target.closest("tbody tr");
+      if (baris && !baris.contains(e.relatedTarget)) {
+        const r = baris.getBoundingClientRect();
+        baris.style.setProperty("--x", e.clientX - r.left + "px");
+        baris.style.setProperty("--y", e.clientY - r.top + "px");
+        baris.classList.remove("riak-baris"); void baris.offsetWidth; baris.classList.add("riak-baris");
+        setTimeout(() => baris.classList.remove("riak-baris"), 1200);
+        return;
+      }
+      const el = e.target.closest && e.target.closest(KOTAK);
+      if (!el || el.contains(e.relatedTarget)) return;
+      if (el.querySelectorAll(":scope > .riak").length > 2) return;
+      const r = el.getBoundingClientRect(), s = document.createElement("span");
+      s.className = "riak"; s.setAttribute("aria-hidden", "true");
+      s.style.left = e.clientX - r.left + "px"; s.style.top = e.clientY - r.top + "px";
+      el.prepend(s);
+      setTimeout(() => s.remove(), 1900);
+    });
+  })();
+
   window.TH = { D, $, $$, esc, rupiah, HARI, URUT_HARI, progById, ustById, sortJadwal, toast, downloadCSV, api, getSess, setSess, clearSess, pages };
 
   document.addEventListener("DOMContentLoaded", () => {
