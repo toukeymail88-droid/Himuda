@@ -101,8 +101,7 @@ h1,h2,h3,h4{color:var(--navy);text-wrap:balance}
 section{padding:84px 0}
 .section-alt{background:var(--mist)}
 .section-head{text-align:center;max-width:700px;margin:0 auto 48px}
-.section-head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--navy);line-height:1.15;margin-bottom:10px}
-.section-head h2::after{content:"";display:block;width:18px;height:18px;margin:16px auto 0;background:var(--star-navy) center/contain no-repeat}
+.section-head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--navy);line-height:1.15;margin-bottom:12px}
 .section-head p{color:var(--muted)}
 .eyebrow{display:block;color:var(--blue);font-weight:700;font-size:.92rem;margin-bottom:6px}
 .page-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,var(--navy-deep),var(--navy) 45%,var(--blue));color:#fff;padding:64px 0}
