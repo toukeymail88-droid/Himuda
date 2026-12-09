@@ -17,6 +17,11 @@
   const hariIni = () => HARI[new Date().getDay()];
   const progById = (id) => D.programs.find((p) => p.id === id);
   const ustById = (id) => D.ustadz.find((u) => u.id === id);
+  /* Foto profil tanpa wajah: pembimbing putra (berkopiah) dan pembimbing putri (bercadar) */
+  const AVATAR = {
+    L: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="64" height="64" fill="#E3EFF8"/><path d="M5 64c0-14 11-22 27-22s27 8 27 22z" fill="#1F5B87"/><path d="M24 43l8 11 8-11z" fill="#fff"/><rect x="28" y="34" width="8" height="12" rx="3" fill="#D5B492"/><ellipse cx="32" cy="26" rx="10" ry="11.5" fill="#E6C9AB"/><path d="M21.5 22.5c0-7.5 4.5-12 10.5-12s10.5 4.5 10.5 12c0 1.3-1.2 1.8-2.4 1.400-5.200-1.5-11.8-1.5-16.8 0-1.2.4-2.4-.1-2.4-1.400z" fill="#071E33"/></svg>',
+    P: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="64" height="64" fill="#E3EFF8"/><path d="M3 64c0-15 12-25 29-25s29 10 29 25z" fill="#0B2A4A"/><path d="M32 7c-10.5 0-18 8-18 19.5 0 8 3 14 7 18.5l11 3.5 11-3.5c4-4.5 7-10.5 7-18.5C50 15 42.5 7 32 7z" fill="#1F5B87"/><path d="M19.5 30c3.5 2 7.5 3 12.5 3s9-1 12.5-3v13c-3.5 3.5-7.5 5.5-12.5 5.5S23 46.5 19.5 43z" fill="#15476B"/><rect x="22.5" y="24" width="19" height="4.5" rx="2.25" fill="#E6C9AB"/></svg>'
+  };
   const initials = (n) => n.replace(/^(Ustadz|Ustadzah)\s+/i, "").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   const waLink = (text) => `https://wa.me/${D.site.wa}?text=${encodeURIComponent(text)}`;
 
@@ -76,18 +81,34 @@
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[s.key]}</svg>${withLabel ? `<span>${esc(s.label)}</span>` : ""}</a></li>`).join("")}</ul>`;
   }
 
-  const NAV = [["index.html", "Beranda", "beranda"], ["program.html", "Program", "program"], ["tarif.html", "Investasi", "Investasi"], ["ustadz.html", "Pembimbing", "Pembimbing"], ["jadwal.html", "Jadwal", "jadwal"], ["kehadiran.html", "Kehadiran", "kehadiran"]];
+  const NAV = [["index.html", "Beranda", "beranda"], ["program.html", "Program", "program"], ["tarif.html", "Investasi", "tarif"], ["ustadz.html", "Pembimbing", "ustadz"], ["jadwal.html", "Jadwal", "jadwal"], ["kehadiran.html", "Kehadiran", "kehadiran"]];
+  /* Mode terang / gelap: pilihan disimpan di browser pengunjung */
+  function terapkanTema(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    const gelap = t === "dark";
+    const logo = $(".brand img"); if (logo) logo.setAttribute("src", gelap ? "logo-lambang-terang.svg" : "logo-lambang.svg");
+    const tb = $(".tema-toggle"); if (tb) tb.setAttribute("aria-pressed", gelap);
+    const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", gelap ? "#08131F" : "#FFFFFF");
+  }
   function renderChrome() {
     const page = document.body.dataset.page;
     const h = $("#site-header");
     if (h) {
       h.outerHTML = `<header class="site-header"><div class="container nav">
         <a class="brand" href="index.html" aria-label="${esc(D.site.nama)} - beranda"><img src="logo-lambang.svg" alt="" width="44" height="44"><span class="brand-text"><b>${esc(D.site.nama)}</b><small>${esc(D.site.slogan || "")}</small></span></a>
-        <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+        <div class="nav-aksi"><button class="tema-toggle" type="button" aria-label="Ganti mode gelap atau terang" title="Ganti mode gelap / terang"><svg class="i-bulan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-matahari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+        <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button></div>
         <ul class="nav-links">${NAV.map(([href, label, key]) => `<li><a href="${href}" class="${key === page ? "active" : ""}">${label}</a></li>`).join("")}
         <li><a class="btn btn-primary btn-sm" href="daftar.html">Daftar Sekarang</a></li></ul></div></header>`;
       const tg = $(".nav-toggle"), ul = $(".nav-links");
       tg.addEventListener("click", () => { const o = ul.classList.toggle("open"); tg.setAttribute("aria-expanded", o); });
+      const tema = $(".tema-toggle");
+      tema.addEventListener("click", () => {
+        const gelap = document.documentElement.getAttribute("data-theme") !== "dark";
+        try { localStorage.setItem("himuda-tema", gelap ? "dark" : "light"); } catch (e) {}
+        terapkanTema(gelap ? "dark" : "light");
+      });
+      terapkanTema(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
     }
     const f = $("#site-footer");
     if (f) {
@@ -107,7 +128,7 @@
 
   /* ---------------- Komponen kartu ---------------- */
   const kat = (id) => (D.kategori || []).find((k) => k.id === id);
-  const hargaTeks = (p) => (p.harga ? `${rupiah(p.harga)} <small>/ bulan</small>` : '<small>Lihat <a href="tarif.html">tarif &amp; paket</a> atau hubungi admin</small>');
+  const hargaTeks = (p) => (p.harga ? `${rupiah(p.harga)} <small>/ bulan</small>` : '<small>Lihat <a href="tarif.html">investasi &amp; paket</a> atau hubungi admin</small>');
   const programCard = (p) => `<article class="card">
       <div class="tags">${kat(p.kategori) ? `<span class="tag gold">${esc(kat(p.kategori).nama)}</span>` : ""}<span class="tag">${esc(p.level)}</span></div>
       <h3>${esc(p.nama)}</h3>
@@ -123,13 +144,13 @@
   const ustadzCard = (u) => {
     const meta = DETAIL_PENGAJAR.filter(([, k]) => D.site.pengajar[k] && u[k]).map(([l, k]) => `<span><b>${l}:</b> ${esc(u[k])}</span>`).join("");
     return `<article class="card">
-      <div class="ustadz-top"><div class="avatar ${u.gender === "P" ? "p" : ""}" aria-hidden="true">${esc(initials(u.nama))}</div>
+      <div class="ustadz-top"><div class="avatar foto ${u.gender === "P" ? "p" : ""}" aria-hidden="true">${AVATAR[u.gender === "P" ? "P" : "L"]}</div>
         <div><h3>${esc(u.nama)}</h3>${u.gelar ? `<small>${esc(u.gelar)}</small>` : ""}</div></div>
       ${u.bio ? `<p>${esc(u.bio)}</p>` : ""}
       ${meta ? `<div class="meta">${meta}</div>` : ""}
       ${u.program.length ? `<div class="tags">${u.program.map((id) => progById(id) ? `<span class="tag">${esc(progById(id).nama)}</span>` : "").join("")}</div>` : ""}
       <div class="spacer"></div>
-      <a class="btn btn-outline btn-sm" href="daftar.html?ustadz=${encodeURIComponent(u.id)}">Belajar dengan ${u.gender === "P" ? "Ustadzah" : "Ustadz"} Ini</a>
+      <a class="btn btn-outline btn-sm" href="daftar.html?ustadz=${encodeURIComponent(u.id)}">Belajar dengan Pembimbing Ini</a>
     </article>`;
   };
   const jadwalRow = (j) => { const p = progById(j.program), u = ustById(j.ustadz);

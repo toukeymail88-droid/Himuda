@@ -6,21 +6,22 @@
   <title>Kehadiran &amp; Setoran - HIMUDA</title>
   <meta name="description" content="Halaman internal pengelolaan kehadiran dan setoran santri.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0B2A4A">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="logo-lambang.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261201c">
+  <link rel="stylesheet" href="style.css?v=20261208">
+  <script>try{var t=localStorage.getItem("himuda-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body data-page="kehadiran">
   <div id="site-header"></div>
   <main>
     <div class="page-hero"><div class="container">
       <h1>Kehadiran &amp; Setoran</h1>
-      <p>Area internal untuk admin dan ustadz. Data tersimpan di Google Drive admin.</p>
+      <p>Area internal untuk admin dan pembimbing. Data tersimpan di Google Drive admin.</p>
     </div></div>
 
     <section>
@@ -28,13 +29,13 @@
 
         <!-- Backend belum diatur -->
         <div id="no-backend" class="notice info" hidden>
-          <b>Backend belum dikonfigurasi.</b> Halaman ini dikunci sampai URL Google Apps Script diisi pada <code>site.api</code> di <code>data.js</code>. Ikuti panduan "Backend Google Drive" di README.
+          <b>Backend belum dikonfigurasi.</b> Halaman ini dikunci sampai URL Google Apps Script diisi pada <code>api</code> di <code>config.js</code>. Ikuti panduan "Backend Google Drive" di README.
         </div>
 
         <!-- Login -->
         <div id="gate" class="login-card form-card" hidden>
           <h2>Masuk</h2>
-          <p class="hint" style="margin:4px 0 18px">Khusus admin dan ustadz.</p>
+          <p class="hint" style="margin:4px 0 18px">Khusus admin dan pembimbing.</p>
           <form id="form-login" novalidate>
             <div style="margin-bottom:14px"><label for="lg-user">Username</label><input id="lg-user" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
             <div style="margin-bottom:6px"><label for="lg-pass">Password</label><input id="lg-pass" type="password" autocomplete="current-password" required></div>
@@ -128,9 +129,9 @@
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="config.js?v=20261201c"></script>
-  <script src="data.js?v=20261201c"></script>
-  <script src="app.js?v=20261201c"></script>
-  <script src="kehadiran.js?v=20261201c"></script>
+  <script src="config.js?v=20261208"></script>
+  <script src="data.js?v=20261208"></script>
+  <script src="app.js?v=20261208"></script>
+  <script src="kehadiran.js?v=20261208"></script>
 </body>
 </html>
