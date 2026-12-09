@@ -17,10 +17,10 @@
   const hariIni = () => HARI[new Date().getDay()];
   const progById = (id) => D.programs.find((p) => p.id === id);
   const ustById = (id) => D.ustadz.find((u) => u.id === id);
-  /* Foto profil tanpa wajah: pembimbing putra (berkopiah) dan pembimbing putri (bercadar) */
+  /* Foto profil tanpa wajah: pembimbing putra dan putri */
   const AVATAR = {
-    L: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="64" height="64" fill="#E3EFF8"/><path d="M5 64c0-14 11-22 27-22s27 8 27 22z" fill="#1F5B87"/><path d="M24 43l8 11 8-11z" fill="#fff"/><rect x="28" y="34" width="8" height="12" rx="3" fill="#D5B492"/><ellipse cx="32" cy="26" rx="10" ry="11.5" fill="#E6C9AB"/><path d="M21.5 22.5c0-7.5 4.5-12 10.5-12s10.5 4.5 10.5 12c0 1.3-1.2 1.8-2.4 1.400-5.200-1.5-11.8-1.5-16.8 0-1.2.4-2.4-.1-2.4-1.400z" fill="#071E33"/></svg>',
-    P: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="64" height="64" fill="#E3EFF8"/><path d="M3 64c0-15 12-25 29-25s29 10 29 25z" fill="#0B2A4A"/><path d="M32 7c-10.5 0-18 8-18 19.5 0 8 3 14 7 18.5l11 3.5 11-3.5c4-4.5 7-10.5 7-18.5C50 15 42.5 7 32 7z" fill="#1F5B87"/><path d="M19.5 30c3.5 2 7.5 3 12.5 3s9-1 12.5-3v13c-3.5 3.5-7.5 5.5-12.5 5.5S23 46.5 19.5 43z" fill="#15476B"/><rect x="22.5" y="24" width="19" height="4.5" rx="2.25" fill="#E6C9AB"/></svg>'
+    L: '<img src="pembimbing-putra.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">',
+    P: '<img src="pembimbing-putri.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">'
   };
   const initials = (n) => n.replace(/^(Ustadz|Ustadzah)\s+/i, "").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   const waLink = (text) => `https://wa.me/${D.site.wa}?text=${encodeURIComponent(text)}`;
