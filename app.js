@@ -295,6 +295,39 @@
   (function () {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const KOTAK = ".card, .tile, .step, .stat, details";
+    /* Layar sentuh: riak muncul di titik jari saat kartu ditekan */
+    document.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      const el = e.target.closest && e.target.closest(KOTAK);
+      if (!el || el.querySelectorAll(":scope > .riak").length > 2) return;
+      const r = el.getBoundingClientRect(), s = document.createElement("span");
+      s.className = "riak"; s.setAttribute("aria-hidden", "true");
+      s.style.left = e.clientX - r.left + "px"; s.style.top = e.clientY - r.top + "px";
+      el.prepend(s); setTimeout(() => s.remove(), 1900);
+    }, { passive: true });
+    /* HP: tiap bentuk muncul pelan saat digulir ke layar */
+    (function () {
+      const mq = matchMedia("(max-width: 720px)");
+      if (!("IntersectionObserver" in window)) return;
+      const SEL = ".card, .tile, .step, .stat, details, .table-wrap, .form-card, .notice, .section-head, .cta, .social-lg a, .userbar";
+      let io = null, n = 0, tmr = null;
+      const tampil = (el) => el.classList.add("muncul");
+      function pindai() {
+        if (!mq.matches) return;
+        if (!io) io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { tampil(x.target); io.unobserve(x.target); } }), { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
+        document.querySelectorAll(SEL).forEach((el) => {
+          if (el.dataset.rv) return;
+          el.dataset.rv = "1"; el.classList.add("rv");
+          el.style.setProperty("--d", (n++ % 3) * 90 + "ms");
+          io.observe(el);
+        });
+      }
+      const jadwal = () => { clearTimeout(tmr); tmr = setTimeout(pindai, 60); };
+      new MutationObserver(jadwal).observe(document.body, { childList: true, subtree: true });
+      pindai();
+      /* pengaman: bila pengamat gagal, semua tetap ditampilkan */
+      setTimeout(() => document.querySelectorAll(".rv:not(.muncul)").forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) tampil(el); }), 3500);
+    })();
     document.addEventListener("pointerover", (e) => {
       if (e.pointerType !== "mouse") return;
       const baris = e.target.closest && e.target.closest("tbody tr");
